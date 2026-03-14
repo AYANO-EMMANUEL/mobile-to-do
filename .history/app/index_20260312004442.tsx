@@ -1,0 +1,49 @@
+import { ShoppingListItem } from "@/components/ShoppingListItem";
+import { theme } from "@/constants/Colors";
+import { Link } from "expo-router";
+import { StyleSheet, View } from "react-native";
+export default function App() {
+  return (
+    <View style={styles.container}>
+      <Link href="/counter" style={{ textAlign: "center" }}>
+        Go to counter
+      </Link>
+      `
+      <ShoppingListItem name="Coffee" isCompleted />
+      <ShoppingListItem name="Tea" isCompleted={false} />
+      <ShoppingListItem name="Sugar" isCompleted={false} />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    justifyContent: "center",
+  },
+  itemContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#1a759f",
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  itemText: {
+    fontSize: 18,
+    fontWeight: "200",
+  },
+  button: {
+    backgroundColor: theme.colorBlack,
+    padding: 8,
+    borderRadius: 6,
+  },
+  buttonText: {
+    color: theme.colorWhite,
+    fontWeight: "bold",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+});

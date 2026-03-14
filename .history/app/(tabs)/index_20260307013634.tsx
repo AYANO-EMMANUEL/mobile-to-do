@@ -1,0 +1,38 @@
+import { StyleSheet } from "react-native";
+
+import { Text, View } from "@/components/Themed";
+
+export default function TabOneScreen() {
+  return (
+    <View style={styles.container}>
+      <View
+        style={{
+          borderBottomWidth: 1,
+          borderBottomColor: "#1a759f",
+          paddingHorizontal: 8,
+          paddingVertical: 16,
+        }}
+      >
+        <Text style={{ fontSize: 18, fontWeight: "200" }}>Coffee</Text>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  title: {
+    fontSize: 20,
+    fontWeight: "bold",
+  },
+  separator: {
+    marginVertical: 30,
+    height: 1,
+    width: "80%",
+  },
+});

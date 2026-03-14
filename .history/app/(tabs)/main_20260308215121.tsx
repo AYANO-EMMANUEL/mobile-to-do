@@ -1,0 +1,1 @@
+import {StyleSheet, Text, View, PixelRatio} fr

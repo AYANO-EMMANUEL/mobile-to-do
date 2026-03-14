@@ -1,0 +1,61 @@
+import { theme } from "@/constants/Colors";
+import { Alert, StyleSheet, View } from "react-native";
+import {}
+export default function Main() {
+  const handleDelete = () => {
+    Alert.alert(
+      "Are you sure you want to delete this?",
+      "This cannot be undone.",
+      [
+        {
+          text: "Yes",
+          onPress: () => console.log("Deleting"),
+          style: "destructive",
+        },
+        {
+          text: "Cancel",
+          onPress: () => console.log("Canceling"),
+          style: "cancel",
+        },
+      ],
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <ShoppingListItem />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    justifyContent: "center",
+  },
+  itemContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#1a759f",
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  itemText: {
+    fontSize: 18,
+    fontWeight: "200",
+  },
+  button: {
+    backgroundColor: theme.colorBlack,
+    padding: 8,
+    borderRadius: 6,
+  },
+  buttonText: {
+    color: theme.colorWhite,
+    fontWeight: "bold",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+});
