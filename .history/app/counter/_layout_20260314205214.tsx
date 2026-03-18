@@ -1,0 +1,27 @@
+import { theme } from "@/constants/Colors";
+import { MaterialIcons } from "@expo/vector-icons";
+import { Link, Stack } from "expo-router";
+
+export default function Layout() {
+  return (
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{
+          title: "Counter",
+          headerRight: () => {
+            return (
+              <Link href="">
+                <MaterialIcons
+                  name="history"
+                  size={32}
+                  color={theme.colorGrey}
+                />
+              </Link>
+            );
+          },
+        }}
+      />
+    </Stack>
+  );
+}

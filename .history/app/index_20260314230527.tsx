@@ -1,0 +1,93 @@
+import { ShoppingListItem } from "@/components/ShoppingListItem";
+import { theme } from "@/constants/Colors";
+import { useState } from "react";
+import { StyleSheet, TextInput, View } from "react-native";
+
+type ShoppingListItemType = {
+  id: string;
+  name: string;
+  isCompleted?: boolean;
+};
+
+const initialList: ShoppingListItemType[] = [
+  { id: "1", name: "Coffee" },
+  { id: "2", name: "Tea" },
+  { id: "3", name: "Sugar" },
+];
+
+export default function App() {
+  const [shoppingList, setShoppingList] =
+    useState<ShoppingListItemType[]>(initialList);
+
+  const [value, setValue] = useState("");
+
+  const handleSubmit = () => {
+    if (value.trim() === "") return;
+    elseif;
+    // setShoppingList([
+    //   ...shoppingList,
+    //   { id: Date.now().toString(), name: value },
+    // ]);
+    // setValue("");
+  };
+
+  return (
+    <View style={styles.container}>
+      <TextInput
+        style={styles.textInput}
+        placeholder="E.g. Coffee"
+        value={value}
+        onChangeText={setValue}
+        keyboardType="default"
+        autoCapitalize="none"
+        returnKeyType="done"
+        onSubmitEditing={() => console.log("Submitted!")}
+      />
+      {shoppingList.map((item) => {
+        return <ShoppingListItem key={item.id} name={item.name} />;
+      })}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#fff",
+    paddingTop: 12,
+    // justifyContent: "center",
+  },
+  textInput: {
+    borderColor: theme.colorLightGrey,
+    borderWidth: 2,
+    padding: 12,
+    marginHorizontal: 12,
+    marginBottom: 12,
+    fontSize: 18,
+    borderRadius: 50,
+  },
+  itemContainer: {
+    borderBottomWidth: 1,
+    borderBottomColor: "#1a759f",
+    paddingHorizontal: 8,
+    paddingVertical: 16,
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  itemText: {
+    fontSize: 18,
+    fontWeight: "200",
+  },
+  button: {
+    backgroundColor: theme.colorBlack,
+    padding: 8,
+    borderRadius: 6,
+  },
+  buttonText: {
+    color: theme.colorWhite,
+    fontWeight: "bold",
+    letterSpacing: 1,
+    textTransform: "uppercase",
+  },
+});
