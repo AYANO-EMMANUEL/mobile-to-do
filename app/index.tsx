@@ -22,8 +22,7 @@ const testData = new Array(1000).fill(null).map((item, index) => ({
 
 // console.log(testData);
 export default function App() {
-  const [shoppingList, setShoppingList] =
-    useState<ShoppingListItemType[]>(initialList);
+  const [shoppingList, setShoppingList] = useState<ShoppingListItemType[]>([]);
 
   const [value, setValue] = useState("");
 
